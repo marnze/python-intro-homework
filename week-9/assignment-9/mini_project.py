@@ -2,8 +2,8 @@ import os
 import requests
 
 def print_country(country):
-    print(f"{country["name"]} - Capital: {country["capital"]} | " 
-          f"Region: {country["region"]} | Population: {country["population"]:,}")
+    print(f"{country['name']} - Capital: {country['capital']} | " 
+          f"Region: {country['region']} | Population: {country['population']:,}")
 
 def get_capital(country):
     capitals = country.get("capitals") or []
