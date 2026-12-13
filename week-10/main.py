@@ -31,10 +31,30 @@ def fetch_many(names):
             results.append(process_pokemon(data))
     return results
 
+def display_pokemon(pokemon):
+    print()
+    print(f"#{pokemon['id']} {pokemon['name'].title()}")
+    print(f"Type: {', '.join(pokemon['types']).title()}")
+    print("Stats:")
+    for stat_name, value in pokemon["stats"].items():
+        print(f"  {stat_name:<16} {value}")
+    print()
+
 def main():
-    pokemon = fetch_many(["pikachu", "charmander", "pikachoo", "bulbasaur"])
-    for p in pokemon:
-        print(p)
+    print("Pokemon Lookup - type a name, or 'quit' to exit")
+    while True:
+        name = input("Pokemon name: ").strip()
+
+        if name.lower() == "quit":
+            print("Goodbye")
+            break
+        if not name:
+            print("Please enter a name")
+            continue
+
+        data = fetch_pokemon(name)
+        if data:
+            display_pokemon(process_pokemon(data))
 
 if __name__ == "__main__":
     main()
