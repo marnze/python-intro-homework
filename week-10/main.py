@@ -1,6 +1,10 @@
 import requests
+import os
+import matplotlib.pyplot as plt
+
 
 BASE_URL = "https://pokeapi.co/api/v2/pokemon/"
+CHART_FOLDER = "charts"
 
 def fetch_pokemon(name):
     url = BASE_URL + name.lower().strip()
@@ -40,6 +44,24 @@ def display_pokemon(pokemon):
         print(f"  {stat_name:<16} {value}")
     print()
 
+def plot_stats(pokemon):
+    labels = list(pokemon["stats"].keys())
+    values = list(pokemon["stats"].values())
+
+    os.makedirs(CHART_FOLDER, exist_ok=True)
+    path = os.path.join(CHART_FOLDER, f"{pokemon['name']}_stats.png")
+
+    plt.figure()
+    plt.bar(labels, values)
+    plt.xlabel("Stat")
+    plt.ylabel("Base stat value")
+    plt.title(f"What are {pokemon['name'].title()}'s strongest and weakest stats?")
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
+    return path
+
 def main():
     print("Pokemon Lookup - type a name, or 'quit' to exit")
     while True:
@@ -54,7 +76,10 @@ def main():
 
         data = fetch_pokemon(name)
         if data:
-            display_pokemon(process_pokemon(data))
+            pokemon = process_pokemon(data)
+            display_pokemon(pokemon)
+            chart_path = plot_stats(pokemon)
+            print(f"Chart saved to {chart_path}")
 
 if __name__ == "__main__":
     main()

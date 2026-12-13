@@ -30,3 +30,19 @@ You can keep looking up more Pokemon until you type `quit`.
 - You can also enter a Pokedex number instead of the Pokemon's name, like `25`.
 - If the name is misspelled or the API can't be reached, the programs displays an error message and asks for the name again instead of crashing.
 - Pressing Enter without typing a name asks you to enter one.
+- After each lookup, the program saves a bar chart of that Pokemon's base stats to the `charts/` folder.
+
+## Extention Track
+
+Option A - Visualization
+
+![Pikachu's base stats](charts/pikachu_stats.png)
+
+This chart answers the question: what are a Pokémon's strongest and weakest stats? For Pikachu, 
+Speed (90) is by far its highest stat, while HP (35) and Defense (40) are its lowest. 
+The main takeaway is that Pikachu is built to move fast and strike first but can't take many hits. 
+I chose a bar chart because each stat is a separate category with a single number, and bars of different heights make it easy to compare them at a glance.
+
+## Video Demo
+
+https://www.loom.com/share/74250a24b1634fff882af3650965e546
