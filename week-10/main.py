@@ -12,11 +12,29 @@ def fetch_pokemon(name):
         return None
     return response.json()
 
+def process_pokemon(data):
+    types = [entry["type"]["name"] for entry in data.get("types", [])]
+    stats = {entry["stat"]["name"]: entry["base_stat"] for entry in data.get("stats", [])}
+
+    return {
+        "name": data.get("name", "unknown"),
+        "id": data.get("id"),
+        "types": types,
+        "stats": stats,
+    }
+
+def fetch_many(names):
+    results = []
+    for name in names:
+        data = fetch_pokemon(name)
+        if data:
+            results.append(process_pokemon(data))
+    return results
+
 def main():
-    data = fetch_pokemon("pikachoo")
-    if data:
-        print(data.keys())
-        print(data["name"], data["id"])
+    pokemon = fetch_many(["pikachu", "charmander", "pikachoo", "bulbasaur"])
+    for p in pokemon:
+        print(p)
 
 if __name__ == "__main__":
     main()
